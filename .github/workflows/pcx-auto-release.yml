@@ -107,7 +107,7 @@ jobs:
           def apk_check(m,path):
               # Runner's Android SDK is already installed; no extra paid tool or signing key.
               sdk=pathlib.Path(os.environ.get("ANDROID_HOME") or os.environ.get("ANDROID_SDK_ROOT") or "/usr/local/lib/android/sdk")
-              tools=sorted((sdk/"build-tools").glob("*/apksigner"),reverse=True)
+              tools=[p for p in [sdk/"build-tools"/"35.0.0"/"apksigner"] if p.is_file()]
               require(bool(tools),"Android signature verifier not installed")
               bt=tools[0].parent
               r=subprocess.run([str(bt/"apksigner"),"verify","--verbose","--print-certs",str(path)],capture_output=True,text=True)
